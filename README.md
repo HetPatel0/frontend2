@@ -1,36 +1,44 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+## Clinic Queue Dashboard
 
-## Getting Started
+Basic Next.js frontend for the Sampaarsh Clinic Queue Management API.
 
-First, run the development server:
+## Covered API flows
+
+- `GET /health`
+- `POST /auth/login`
+- Patient: `POST /appointments`, `GET /appointments/my`, `GET /appointments/:id`, `GET /prescriptions/my`, `GET /reports/my`
+- Receptionist: `GET /queue`, `PATCH /queue/:id`
+- Doctor: `GET /doctor/queue`, `POST /prescriptions/:appointmentId`, `POST /reports/:appointmentId`
+- Admin: `GET /admin/clinic`, `GET /admin/users`, `POST /admin/users`
+
+## Run locally
+
+1. Install dependencies.
+2. Use `.env.example` if you want to override the API base URL.
+3. Start the dev server.
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
 pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open `http://localhost:3000`.
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+## Login notes
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- Username pattern from the docs: `enrollment@darshan.ac.in`
+- Demo password shown in the docs: `password123`
+- Admin users can create doctor, receptionist, and patient accounts from the UI
 
-## Learn More
+## Project notes
 
-To learn more about Next.js, take a look at the following resources:
+- Default API base URL: `https://cmsback.sampaarsh.cloud`
+- Session data is stored in browser local storage
+- The UI is intentionally basic and focused on the documented workflows
+- The app uses a local system font stack, so production builds do not depend on Google Fonts access
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Verification
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```bash
+pnpm lint
+pnpm build
+```
